@@ -29,7 +29,7 @@ A sample table and script is generated once a service is created
 ##### Db
 This is the data house for a service. 
 * Tables for this service is created with the [db core ](dbcore)
-* Table schemas can be created from the table tab or via a post call to api\v1\schema\<service_name> 
+* Table schemas can be created from the table tab or via a post call to api\v1\auth\schema\<service_name> 
 Below is a sample schema
 ```
 Schema structure 
