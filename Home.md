@@ -90,7 +90,7 @@ Schema structure
     ]
 } 
 ```
-* *update tables 
+* **update tables** 
 * ```api/v1/service/auth/db```   
 
 ```
@@ -113,7 +113,7 @@ Schema structure
 }        
 ```   
 
-* *Drop and truncate tables*  
+* **Drop and truncate tables**  
 * api\v1\service\<service_name>\db\<table_name>  [drop params](params)
 ```
 {  
