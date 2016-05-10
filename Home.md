@@ -88,7 +88,30 @@ Schema structure
       }
       
     ]
+} 
+
+* *update tables 
+* ```api/v1/service/auth/db```   
+
+```
+{  
+   "resource":[  
+      {  
+         "name":"osty",
+         "params":[  
+            {  
+               "where":"id,1",
+               "data":[
+                   {"product_name": "you and i "}
+               ]
+               
+            }
+         ]
+      }
+      
+    ]
 }        
+```   
 ```
 * *Drop and truncate tables*  
 * api\v1\service\<service_name>\db\<table_name>  [drop params](params)
