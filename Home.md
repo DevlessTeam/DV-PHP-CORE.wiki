@@ -1,5 +1,5 @@
 # Welcome to the DV-PHP-CORE wiki!
-The  concept behind the Devless php core is to provide an out of the box api generation ability as well as the ability to swap pieces of data(schema) and logic(scripts) withany Devless install 
+The  concept behind the Devless php core is to provide an out of the box api generation ability as well as the ability to swap pieces of data(schema) and logic(scripts) with any Devless install 
 Devless has six main segments 
 
 ## Dashboard
