@@ -1,5 +1,5 @@
 # Welcome to the DV-PHP-CORE wiki!
-The  concept behind the Devless php core is to provide a out of the box api generation ability as well as the ability to swap pieces of data (schema) and logic(scripts)  within  a Devless  install 
+The  concept behind the Devless php core is to provide an out of the box api generation ability as well as the ability to swap pieces of data(schema) and logic(scripts) withany Devless install 
 Devless has six main segments 
 
 ## Dashboard
@@ -18,10 +18,10 @@ Api Key
 Api Token 
 
 
-### Servics 
+### Services 
 Users create services from here. 
-A service is a  representation of a piece of functionality needed in an app
-to create a service you need to define :
+A service is the representation of a functionality needed in an app
+To create a service you need to define :
 * The service name
 * Provide a description for the service 
 * Define the connector and the kind of database you want to connect to (default is  sqlite). 
@@ -67,7 +67,7 @@ Schema structure
 * You can also access a table with an api call in the format ```api\v1\service\<service_name>\db\<table_name>```
 
 #### List of actions you can perform on a table includes 
-* **Quering** the table by making a get request ```api\v1\service\<service_name>\db\<table_name>``` an option is passing query parameters [query params](params). without the parameters all the table content is returned. 
+* **Quering** the table by making a GET request ```api\v1\service\<service_name>\db\<table_name>``` an option is passing query parameters [query params](params) without the parameters all the table content is returned. 
 
 #### NB: By default without specifying the number of records to return a query brings back a max of 100 records and may differ based on system performance.
 
@@ -143,19 +143,19 @@ this returns an array . where $action is the request verb say ```POST```
 * The default language for scripting is php. But as a registered developer you can have access  to a sandbox of your choice (sandbox)[#sandbox]
 * You can select the sandbox of your choice from within the script sub menu 
 
-##### views
+##### Views
 * Views make it possible to provide a simple internal frontend to work with both db and scripts 
-* Devless creates a default view which can be access from within the respective service tab.
+* Devless creates a default view which can be access from the respective service tab.
 * You can also access routes, hooks and request parameters from within your views.
 * Views can access logic from scripts and db by triggering the service method eg: ```services($service_name,'script',$action,$params)``` and   ``` services($service_name,'db',$table_name,$action,$params)``` respectively  
-* Also one can access a host of view helpers called (hooks)[#hooks]
+* Also you can access a host of view helpers called (hooks)[#hooks]
 * You can access views ```Http(s)<HOST_URL>\views\<service_name>\<view_name>```
 * You can find the views and add more if needed from the resources folder found within the [directory not chosen yet]
 
 
 ##### Docs
 
-* You can view  all created endpoints and test them 
+* You can view all created endpoints and test them 
 * You can also choose whether to make these endpoints accessible to the public or closed from here 
 
 ## Request and Response 
