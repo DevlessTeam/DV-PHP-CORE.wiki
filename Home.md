@@ -145,7 +145,7 @@ this returns an array . where $action is the request verb say ```POST```
 
 ##### views
 * Views make it possible to provide a simple internal frontend to work with both db and scripts 
-* Devless creates a default view which can be access from within the respoective service tab.
+* Devless creates a default view which can be access from within the respective service tab.
 * You can also access routes, hooks and request parameters from within your views.
 * Views can access logic from scripts and db by triggering the service method eg: ```services($service_name,'script',$action,$params)``` and   ``` services($service_name,'db',$table_name,$action,$params)``` respectively  
 * Also one can access a host of view helpers called (hooks)[#hooks]
