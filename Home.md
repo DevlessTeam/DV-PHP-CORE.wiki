@@ -1,175 +1,375 @@
-# Welcome to the DV-PHP-CORE wiki!
-The  concept behind the Devless php core is to provide an out of the box api generation ability as well as the ability to swap pieces of data(schema) and logic(scripts) with any Devless install 
-Devless has six main segments 
 
-## Dashboard
- Provides basic analytics on :
-* service calls 
-* error and info logs 
-* funnel 
+**Devless Api Engine(DAE)** is an opensource api engine that generates a crud access to databases as well as execute php scripts. 
 
+Current implementation of the devless api engine is in php and ontop of the laravel framework. 
 
-### App:
-Details about the app
-###### Fields 
-App Name 
-App description 
-Api Key 
-Api Token 
+**DAE** can be used as a standalone (accessed solely via api calls ) however a management console is provided to interact with the api engine and is available in the complete [devless suite](#devless-suite-url).
 
+This document explains the various syntax for accessing and working with  the api engine.
 
-### Services 
-Users create services from here. 
-A service is the representation of a functionality needed in an app
-To create a service you need to define :
-* The service name
-* Provide a description for the service 
-* Define the connector and the kind of database you want to connect to (default is  sqlite). 
-A sample table and script is generated once a service is created  
-* It has three components thus :
-1. Db
-This is the data house for a service. 
-* Tables for this service are created with the [db core ](dbcore)
-* Table schemas can be created from the table tab or via a post call to ```api\v1\<service name>\schema\ ```
-Below is a sample schema payload 
+### What is the devless api engine ?
+The devless api engine is  a laravel package that generates restful endpoints by connecting a data access point  (database). It also has the ability to  execute php scripts within a sandbox .
+
+**Installation procedure**
+
+Check out the installation docs 
+#### [README](#)
+
+### Features of the api engine include :
+
+**Database access**
+* Create  database tables 
+
+* Add data to tables 
+
+ * Query tables 
+
+ * Updates data in  tables 
+
+ * Truncate , delete and drop  tables 
+
+**Scripts**
+* Run scripts within sandbox 
+
+**Views**
+* Access to html\php views 
+
+As you would have noticed from above the Devless Api Engine(DAE) works with three main entities tables, scripts and  "lean views"  each known as a **RESOURCE** . 
+
+You can also pair up  resources known as **SERVICES**  and this can be responsible for one functionality of an **APPLICATION**. 
+
+In response to this order of organisation the restful endpoints are generates in the form:
+``` <hostname>\service\<service_name>\<resource_name>\ ```
+
+ 
+eg: ``` https:\\demo.devless.io\service\auth\db\?tablename=authentication``` *(this example gets all data from the authentication table)*
+
+**Endpoint definition for specific resources and actions** 
+
+For the rest of the documentation its going to be assumed we want to create a user authentication  service.
+
+**Structure of the Authentication Service** 
+
+* Table name is authentication 
+
+**Fields required include** 
+* username (string) 
+* password (hashed string) 
+
+Also we assume our server is on  http://localhost:8000/   .
+
+**NB:** To get started you need to register a new service in the database either via the management console or from a database management client. In our case its assumed we have done that and the name of the service is authentication.
+
+**Creating the table** 
 ```
-Schema structure 
-  {  
+METHOD: POST 
+
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/schema
+
+HEADERS: Content-Type application/json
+
+REQUEST PAYLOAD:
+
+{  
      "resource":[  
         {  
-           "name":"products",
-           "description":null,
+           "name":"authentication",
+           "description":" demo authenticate users",
            "field":[  
-              
+
               {  
-                 "name":"orders",
-                 "field_type":"reference",
+                 "name":"username",
+                 "field_type":"text",
                  "default":null,
                  "required":true,
-                 "is_unique":false,
-                 "ref_table":"orders",
+                 "is_unique":true,
+                 "ref_table":"",
                   "validation":true
               },
               {  
-                 "name":"product_name",
-                 "field_type":"text", 
+                 "name":"password",
+                 "field_type":"password", 
                  "default":null,
                  "required":true,
                  "is_unique":false,
-                 "ref_table":"customer",
+                 "ref_table":"",
                   "validation":true
               }
            ]
         }
      ]
   }        
+
+
+RESPONSE PAYLOAD: {"status_code":606,"message":"created table successfully","payload":[]}
+```	
+
+**Explanation** : From the url after the ``api/v1/service`` route the service_name ``authentication`` is passed followed by the ``schema`` sub route which is the  route for creating new tables for a any service. 
+
+Also the request payload takes the name of the table to be created and is prefixed with the service name during the creation of the table itself to ensure tables from other services do not conflict.
+You may also add a table description but this is optional 
+
+For the ``field`` , there are a couple of options you have to provide with some being optional and others required.
+
+``"name"`` this is the name to be given to the field and this is required.
+
+``"field_type"`` this is a soft data type and is required as well ..The options available are shown below on the left and the translated database type on the right
+
+	'text'      => 'string',
+    'textarea'   => 'longText',
+    'integer'    => 'integer',
+    'money'      => 'double',
+    'password'   => 'string',
+    'percentage' => 'integer',
+    'url'        => 'string',
+    'timestamp'  => 'timestamp',
+    'boolean'    => 'boolean',
+    'email'      => 'string',
+    'reference'  => 'integer',  
+
+**NB:** The password ``"field_type"``  hashes any data provided in the name field automatically.
+
+* ``"default"``  you could also setup a default value for the field 
+
+* ``"required"`` you can make this field a required field 
+
+* ``"is_unique"`` states whether this field should be unique or not 
+
+* ``"ref_table"`` also in the case where the ``field_type`` you chose was a ``reference`` type you would have to  select the table you would like to reference . The engine automatically creates the relationship between the  field and primary key of the table being referenced.
+
+* ``"validation"`` if this is set to true all  data input into this field would be run against a validator based on the ``field_type`` selected
+
+
+The ``Response Body`` provides three pieces of information the ``status__code`` in this case ``606``, a ``message`` and ``payload`` which might contain extra   information or return data . You may find the complete list status code in the **[appendix](#appendix)** 
+
+Next step would be adding some data to the table
+
+**Adding data to  table** 
 ```
-* You can also access a table with an api call in the format ```api\v1\service\<service_name>\db\<table_name>```
+METHOD: POST 
 
-#### List of actions you can perform on a table includes 
-* **Quering** the table by making a GET request ```api\v1\service\<service_name>\db\<table_name>``` an option is passing query parameters [query params](params) without the parameters all the table content is returned. 
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db/
 
-#### NB: By default without specifying the number of records to return a query brings back a max of 100 records and may differ based on system performance.
+HEADERS: Content-Type application/json
 
+REQUEST PAYLOAD:
 
-* **Insert data** into  the table by making a ``` **POST**``` request ```api\v1\service\<service_name>\db\<table_name>``` and  passing json body [insert data structure](#)
-```
 {  
    "resource":[  
       {  
-         "name":"orders",
+         "name":"authentication",
          "field":[  
-            
+
             {  
-               "customer":"mannh",
-               "amount":70
+               "username":"edmond",
+               "password":"password"
             }
          ]
       }
-      
-    ]
-} 
-```
-* **update tables** 
-* ```api/v1/service/auth/db```   
 
+    ]
+}
+
+RESPONSE PAYLOAD: {"status_code":609,"message":"data has been added to table successfully","payload":[]}
 ```
+
+
+We will repeat the above by replacing the name `` edmond`` with ``charles`` and keeping the password same. So now we have two records in the authentication table.
+
+Now we can query our table 
+
+
+
+**Adding data to  table** 
+```
+METHOD: GET 
+
+URL_STRUCTURE: http://localhost:8000/api/v1/service/auth/db?table=authentication&order=username&where=username=edmond&size=1
+
+HEADERS:
+
+REQUEST PAYLOAD: passed as part of the url 
+
+RESPONSE PAYLOAD: 
+{
+  "status_code": 625,
+  "message": "Got response successfully",
+  "payload": {
+    "0": {
+      "id": 1,
+      "username": "edmond",
+      "password": "$2y$10$NO2Lpw5hYxoAtQ7EM.D4peWAhAWMjrDKgA4/0.bjJHnVuh1UPT0XS"
+    },{
+      "id": 2,
+      "username": "charles",
+      "password": "$2y$10$NO2Lpw5hYxoAtQ7EM.D4peWIHAGWMjrDKgA4/0.bjHAGVuh1UPT0XS"
+    },
+    "related": []
+  }
+}
+```
+Now we query the authentication table using the get parameters provided by the engine.
+ * The ``table`` parameter is used to provide the table name 
+* The ``order`` parameter makes it possible to arrange the data in descending order based on the field provided 
+* The ``where`` parameter is used to get data where the field provided before the comma contains the data passed
+* The ``size`` parameter is used to set the total number of records to be returned.
+
+
+Next we change the the username from edmond to james 
+
+
+
+**Updating  data to  table** 
+```
+METHOD: PATCH
+
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db
+
+HEADERS: Content-Type application/json
+
+REQUEST PAYLOAD:
 {  
    "resource":[  
       {  
-         "name":"osty",
+         "name":"authentication",
          "params":[  
             {  
                "where":"id,1",
                "data":[
-                   {"product_name": "you and i "}
+                   {"username": "james"}
                ]
-               
+
             }
          ]
       }
-      
+
     ]
 }        
-```   
 
-* **Drop and truncate tables**  
-* api\v1\service\<service_name>\db\<table_name>  [drop params](params)
+
+
+RESPONSE PAYLOAD: {"status_code":619,"message":"table authentication updated successfully","payload":[]}
 ```
+
+In other to update a field in the table you need to pass the ``table name`` and the ``paramters``. All you need to pass  is the field name and new data as well as the ``id`` of that field as shown above. 
+
+
+Now that we have made changes to our table content we can now try to delete a field ,truncate the table then delete the whole table. 
+
+
+
+**Delete  data from  table** 
+
+```
+METHOD: DELETE
+
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db
+
+HEADERS: Content-Type application/json
+
+REQUEST PAYLOAD:
 {  
    "resource":[  
       {  
-         "name":"orders",
+         "name":"authentication",
          "params":[  
             {  
                "delete":"true",         
-               "where":"'id','=',1",
-               "truncate":"true" 
-               
+               "where":"id,=,2"
+
             }
          ]
       }
-      
+
     ]
 }        
+
+RESPONSE PAYLOAD: {"status_code":613,"message":"The table or field has been delete","payload":[]}
 ```
 
-2. Script
-* Scripts contain logic that manipulate  ```request``` sent in from either the (routes)[routes], from the (views)[views]
-* You can work on scripts from the Service sub menu 
-* You can  access db components from other services by using the internal api call  ``` services($service_name,'db',$table_name,$action,$params)```
-this returns an array . where $action is the request verb say ```POST```
-* You can also access scripts from other services  ```services($service_name,'script',$action,$params)```
-* The default language for scripting is php. But as a registered developer you can have access  to a sandbox of your choice (sandbox)[#sandbox]
-* You can select the sandbox of your choice from within the script sub menu 
+This is very trivial and understandable as by now you would have noticed the pattern :)
 
-##### Views
-* Views make it possible to provide a simple internal frontend to work with both db and scripts 
-* Devless creates a default view which can be access from the respective service tab.
-* You can also access routes, hooks and request parameters from within your views.
-* Views can access logic from scripts and db by triggering the service method eg: ```services($service_name,'script',$action,$params)``` and   ``` services($service_name,'db',$table_name,$action,$params)``` respectively  
-* Also you can access a host of view helpers called (hooks)[#hooks]
-* You can access views ```Http(s)<HOST_URL>\views\<service_name>\<view_name>```
-* You can find the views and add more if needed from the resources folder found within the [directory not chosen yet]
+* To truncate the table you set the ``truncate`` parameter to ``true`` "truncate":true  this returns a response as ```{"status_code":613,"message":"The table or field has been truncate","payload":[]}```
+
+* You may also drop the table by passing ``true`` to the ``drop`` parameter this also returns a response as ``{"status_code":613,"message":"dropped table successfully","payload":[]}``
 
 
-##### Docs
 
-* You can view all created endpoints and test them 
-* You can also choose whether to make these endpoints accessible to the public or closed from here 
+We have gone through a basic crud operation  using the api engine. The next thing we are going to look at is  script . 
 
-## Request and Response 
+Again whenever you create a service with the management console a script column is added. Thats where your script lives. In case you want the complete api engine with the management console download it from [Devless complete ](#devlesscomplete). Another way you can add a script is doing so with a database client 
+ 
+**Accessing scripts**
+```
+METHOD: GET, DELETE, POST, PATCH
 
-## Internal Access Elements 
-* Routing 
-* Request
-* Response
-* Event hooks
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/script
+
+HEADERS: define suitable content-type
+
+REQUEST PAYLOAD:
+{  
+   "resource":[  
+      {  
+	well format json goes here
+            }
+         ]
+      }
+
+    ]
+}        
 
 
-*  [App](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/App)
-* [Services](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/Service) 
-* [Data](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/Data)
-* [Files](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/Files) 
-* [Docs](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/Docs)
-* [Store](https://github.com/DevlessTeam/DV-PHP-CORE/wiki/Store)
+RESPONSE PAYLOAD:  will return whatever is retuned by the script
+```
+In our example we will assume we have ``echo " hello world! "`` in the script column , by hitting the above url we should see ``"hello world"`` outputted.
+
+All Request payload  can be accessed via ``$payload``  this is an array of all the request parameters including the method type ``($payload['method'])``, also the parameters passed ``($payload['params'])`` as well as a a copy of the script currently being run ``($payload['script'])``
+
+Also within your script, devless provides a service method  with which you can
+Simulate a call to any ``service``.
+
+Eg: Simulating a get call to the authentication service 
+
+``language: php``
+
+```
+$json ='
+{  
+   "resource":{
+        
+         "table":["authenticate"],
+	"order":["username"],
+	"where":["username,edmond"]
+              }
+
+  
+}        
+  '; 
+
+
+$output = service($json, 'auth', 'db', 'GET');
+
+die($output);
+
+```
+
+One other thing available within a script is all of devless methods found in the [devless core api docs ](#coreapi) as well as the ones from the underlying framework in this case laravel.
+
+
+
+One last resource we need to look at is the ``Lean View``.
+
+This provides a way to prepare a simple management console for each service .
+
+For instance in the case of the authentication service we created above , we might want to throw in a simple dashboard to display how many users we have and how many of them are active.
+
+**NB: This project is still in its infancy and the doc is likely to be updated frequently**
+
+
+
+
+
+
+
+
