@@ -42,7 +42,7 @@ In response to this order of organisation the restful endpoints are generates in
 ``` <hostname>\service\<service_name>\<resource_name>\ ```
 
  
-eg: ``` https:\\demo.devless.io\service\auth\db\?tablename=authentication``` *(this example gets all data from the authentication table)*
+eg: ``` https:\\demo.devless.io\service\authentication\db\?tablename=authentication``` *(this example gets all data from the authentication table)*
 
 **Endpoint definition for specific resources and actions** 
 
@@ -184,7 +184,7 @@ Now we can query our table
 ```
 METHOD: GET 
 
-URL_STRUCTURE: http://localhost:8000/api/v1/service/auth/db?table=authentication&order=username&where=username=edmond&size=1
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db?table=authentication&order=username&where=username=edmond&size=2
 
 HEADERS:
 
