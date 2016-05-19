@@ -180,7 +180,7 @@ Now we can query our table
 
 
 
-**Query data to  table** 
+**Query data from  table** 
 ```
 METHOD: GET 
 
