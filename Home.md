@@ -199,10 +199,6 @@ RESPONSE PAYLOAD:
       "id": 1,
       "username": "edmond",
       "password": "$2y$10$NO2Lpw5hYxoAtQ7EM.D4peWAhAWMjrDKgA4/0.bjJHnVuh1UPT0XS"
-    },{
-      "id": 2,
-      "username": "charles",
-      "password": "$2y$10$NO2Lpw5hYxoAtQ7EM.D4peWIHAGWMjrDKgA4/0.bjHAGVuh1UPT0XS"
     },
     "related": []
   }
