@@ -184,7 +184,7 @@ Now we can query our table
 ```
 METHOD: GET 
 
-URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db?table=authentication&order=username&where=username,edmond
+URL_STRUCTURE: http://localhost:8000/api/v1/service/authentication/db?table=authentication&order=username&where=username,edmond&size=2
 
 HEADERS:
 
