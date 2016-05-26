@@ -308,8 +308,6 @@ REQUEST PAYLOAD:
    "resource":[  
       {  
 	well format json goes here
-            }
-         ]
       }
 
     ]
