@@ -342,7 +342,7 @@ $json ='
   '; 
 
 
-$output = service($json, 'auth', 'db', 'GET');
+$output = DvService($json, 'auth', 'db', 'GET');
 
 die($output);
 
