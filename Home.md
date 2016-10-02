@@ -281,7 +281,7 @@ REQUEST PAYLOAD:
     ]
 }        
 
-RESPONSE PAYLOAD: {"status_code":613,"message":"The table or field has been delete","payload":[]}
+RESPONSE PAYLOAD: {"status_code":636,"message":"The table or field has been delete","payload":[]}
 ```
 
 This is very trivial and understandable as by now you would have noticed the pattern :)
