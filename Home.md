@@ -286,9 +286,9 @@ RESPONSE PAYLOAD: {"status_code":636,"message":"The table or field has been dele
 
 This is very trivial and understandable as by now you would have noticed the pattern :)
 
-* To truncate the table you set the ``truncate`` parameter to ``true`` "truncate":true  this returns a response as ```{"status_code":613,"message":"The table or field has been truncate","payload":[]}```
+* To truncate the table you set the ``truncate`` parameter to ``true`` "truncate":true  this returns a response as ```{"status_code":636,"message":"The table or field has been truncate","payload":[]}```
 
-* You may also drop the table by passing ``true`` to the ``drop`` parameter this also returns a response as ``{"status_code":613,"message":"dropped table successfully","payload":[]}``
+* You may also drop the table by passing ``true`` to the ``drop`` parameter this also returns a response as ``{"status_code":636,"message":"dropped table successfully","payload":[]}``
 
 
 
