@@ -1,1 +1,1 @@
-Refer to [DevLess Docs](https://docs.devless.io/docs) for the official docs 
+Refer to [DevLess Docs](https://devless.gitbooks.io/devless-docs-1-3-0/content/why-devless.html) for the official docs 
